@@ -5,312 +5,522 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Урилгын жишээ загвар</title>
 <meta property="og:title" content="Хуримын урилга">
-<meta property="og:description" content="Тэмүүлэн, Номин нарын хуримын ёслол">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<meta property="og:description" content="Тэмүүлэн, Номин нарын хуримын найр">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@400;500;600&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
-/* Нэг багана: нүүр → нэр → тоолуур → урилга → календарь → хаяг → зураг → хариу → ерөөл */
-:root{--ink:#14213d;--ink-soft:#4b5874;--paper:#f2f4f8;--card:#fff;--gold:#b98a22;--gold-soft:#eedcae;--coral:#a8462f;--line:#d8dee9;
---disp:"Lora",Georgia,serif;--body:"Golos Text",system-ui,-apple-system,sans-serif;color-scheme:light}
+/* Талын гэрэлт үдэш: захидал → шөнийн тэнгэр → гэрлэн чимэглэл → хөтөлбөр → зураг → хариу */
+:root{--night:#0b1026;--gold:#f3cc6b;--gold-deep:#c9962f;--cream:#fff4da;--text:#e9ebfa;--muted:#a9b0d6;
+--disp:"Lora",Georgia,serif;--script:"Caveat",cursive;--body:"Golos Text",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0c1528;color:var(--ink);font:400 16px/1.6 var(--body)}
+body{background:#060918;color:var(--text);font:400 16px/1.6 var(--body)}
 body.locked{overflow:hidden}
-main{max-width:460px;margin:0 auto;background:var(--paper);overflow:hidden}
-section{padding:52px 24px;text-align:center}
-h2{font:italic 500 30px/1.25 var(--disp);margin-bottom:18px;text-wrap:balance}
-.rule{width:64px;height:10px;margin:0 auto 18px;background:linear-gradient(var(--gold),var(--gold)) center/100% 1px no-repeat;position:relative}
-.rule::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
-.muted{color:var(--ink-soft);font-size:14px}
-.btn{display:inline-block;border:0;border-radius:4px;background:var(--ink);color:#fff;font:600 15px var(--body);padding:14px 28px;cursor:pointer;text-decoration:none}
-.btn:disabled{opacity:.6;cursor:default}
+main{max-width:460px;margin:0 auto;overflow:hidden;padding-bottom:92px;background:linear-gradient(#0b1026,#151d45 16%,#0d1230 36%,#221a52 58%,#0d1230 80%,#0b1026)}
+section{padding:54px 22px;text-align:center;position:relative}
+h2{font:italic 500 28px/1.3 var(--disp);color:var(--cream);margin-bottom:20px;text-wrap:balance}
+.kicker{font:600 24px/1.2 var(--script);color:var(--gold)}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card{background:rgba(255,255,255,.055);border:1px solid rgba(243,204,107,.28);border-radius:18px;padding:24px 18px;box-shadow:0 0 44px rgba(243,204,107,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;background:linear-gradient(135deg,#fbe29a,#d4a23c);color:#1a1430;font:600 15px var(--body);padding:13px 22px;cursor:pointer;text-decoration:none;box-shadow:0 0 24px rgba(243,204,107,.35)}
+.btn.ghost{background:none;color:var(--gold);border:1px solid var(--gold-deep);box-shadow:none}
+.btn:disabled{opacity:.6}
+.tag{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:99px;padding:3px 12px;opacity:.7}
+input[type=text],textarea{width:100%;margin-top:6px;border:1px solid rgba(169,176,214,.4);border-radius:12px;padding:13px;font:400 16px var(--body);background:rgba(6,9,24,.55);color:var(--text)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bulb{animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25}}
+@keyframes pulse{50%{transform:scale(1.09)}}
+.in{animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="locked">
 
 <style>
-#cover{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;color:#fff;
-background:radial-gradient(circle at 50% 22%,#2d4a7c 0,#17264a 38%,#0c1528 75%);transition:transform .9s cubic-bezier(.7,0,.3,1),visibility 0s .9s}
-#cover.gone{transform:translateY(-100%);visibility:hidden}
-#cover .sun{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#f7e3a6,#c4942b);box-shadow:0 0 60px 14px rgba(236,200,110,.3)}
-#cover h1{font:italic 500 46px/1.2 var(--disp);color:var(--gold-soft)}
-#cover .btn{background:var(--gold-soft);color:var(--ink);padding:15px 52px;margin-top:14px}
-.tag{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:3px 12px;opacity:.75}
+#cover{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 45%,#33296e,#11153c 45%,#060918 82%);transition:opacity .8s,transform .8s,visibility 0s .8s}
+#cover.gone{opacity:0;transform:scale(1.15);visibility:hidden}
+.lights{position:absolute;top:0;left:50%;width:100%;max-width:460px;transform:translateX(-50%);pointer-events:none}
+.lights svg{display:block;width:100%;height:auto}
+.env{position:relative;width:min(300px,82vw);aspect-ratio:3/2;border:0;background:none;cursor:pointer;perspective:900px;margin:108px 0 12px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.env>span{position:absolute;display:block}
+.env .back{inset:0;background:#856226;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 70px rgba(243,204,107,.3)}
+.env .paper{left:6%;right:6%;top:7%;bottom:7%;z-index:2;background:var(--cream);color:#2a1f4f;border-radius:6px;padding-top:10px;font:700 25px/1.05 var(--script);transition:transform .8s .55s cubic-bezier(.3,1.3,.5,1)}
+.env .pocket{inset:0;z-index:3;border-radius:10px;background:linear-gradient(#dcb65f,#b4842c);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env .flap{left:0;right:0;top:0;height:62%;z-index:4;background:linear-gradient(#f4d787,#cb9e42);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .55s,z-index 0s .28s}
+.env .seal{left:50%;top:61%;width:68px;height:68px;margin:-34px;z-index:5;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#e56a58,#8a201f);color:#ffe9bd;font:700 22px var(--script);box-shadow:0 0 0 5px rgba(138,32,31,.45),0 6px 16px rgba(0,0,0,.4);animation:pulse 1.6s ease-in-out infinite;transition:opacity .3s}
+.env.opening{animation:none}
+.opening .flap{transform:rotateX(180deg);z-index:1}
+.opening .paper{transform:translateY(-62%)}
+.opening .seal{opacity:0}
 </style>
 <div id="cover">
-  <div class="sun" aria-hidden="true"></div>
-  <p>Хуримын урилга</p>
-  <h1><span data-f="groom">Тэмүүлэн</span><br>&amp;<br><span data-f="bride">Номин</span></h1>
-  <p data-f="dateShort">2027.06.12</p>
-  <button class="btn" id="open" type="button">Нээх</button>
+  <div class="lights" data-lights="2"></div>
+  <p class="kicker">Танд урилга ирлээ</p>
+  <button class="env" id="envelope" type="button" aria-label="Урилга нээх">
+    <span class="back"></span>
+    <span class="paper"><span data-f="groom">Тэмүүлэн</span><br>&amp; <span data-f="bride">Номин</span></span>
+    <span class="pocket"></span><span class="flap"></span><span class="seal">Нээх</span>
+  </button>
+  <p>Улаан лацыг дарж нээгээрэй</p>
   <span class="tag">Жишээ загвар, мэдээлэл зохиомол</span>
 </div>
 
 <main>
 
 <style>
-.hero{padding:0 0 40px}
-.hero svg{display:block;width:100%;height:auto}
-.hero h2{font-size:clamp(28px,8.2vw,37px);margin:22px 0 6px;padding:0 20px}
+.hero{padding:0;min-height:690px;display:flex;flex-direction:column}
+#sky{position:absolute;inset:0 0 200px}
+#sky svg{width:100%;height:100%}
+.moon{position:absolute;top:96px;right:34px;width:54px;height:54px;border-radius:50%;box-shadow:inset -15px 8px 0 0 #fff0c4;filter:drop-shadow(0 0 14px rgba(255,236,180,.8))}
+.shoot{position:absolute;top:110px;left:-120px;width:110px;height:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;animation:shoot 7s 2s infinite}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(18deg)}3%{opacity:1}14%,100%{opacity:0;transform:translate(560px,182px) rotate(18deg)}}
+.titles{position:relative;margin-top:168px;padding:0 16px}
+.names{font:700 clamp(58px,17vw,76px)/.92 var(--script);padding:6px 0 10px;background:linear-gradient(100deg,#d9a843 25%,#fff7d2 45%,#f3cc6b 60%,#d9a843 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(243,204,107,.45));animation:shimmer 6s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-130% 0}}
+.date{font:500 20px var(--disp);letter-spacing:3px;margin-bottom:12px}
+#scene{position:relative;margin-top:auto;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+#scene svg{display:block;width:100%;height:auto}
+.smoke{animation:smoke 4s ease-out infinite;opacity:0}
+@keyframes smoke{20%{opacity:.55}100%{opacity:0;transform:translate(26px,-58px)}}
 </style>
-<section class="hero">
+<section class="hero" id="top">
+  <div id="sky"></div>
+  <div class="lights" data-lights="2"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="shoot" aria-hidden="true"></div>
+  <div class="titles">
+    <p class="kicker">Бид гэр бүл болж байна</p>
+    <h1 class="names"><span data-f="groom">Тэмүүлэн</span><br>&amp; <span data-f="bride">Номин</span></h1>
+    <p class="date" data-f="dateShort">2027.06.12</p>
+    <span class="tag">Жишээ загвар</span>
+  </div>
   <div id="scene"></div>
-  <h2><span data-f="groom">Тэмүүлэн</span> &amp; <span data-f="bride">Номин</span></h2>
-  <p class="muted">Хуримын ёслол</p>
 </section>
 
 <style>
-.count{background:var(--ink);color:#fff}
-.count .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
-.count b{display:block;font:500 34px/1.2 var(--disp);color:var(--gold-soft);font-variant-numeric:tabular-nums}
-.count small{font-size:13px;opacity:.8}
+.hello .ico{width:34px;height:34px;color:#f08f84;animation:pulse 1.4s ease-in-out infinite}
+.hello .kicker{font-size:30px;margin:6px 0 10px;overflow-wrap:anywhere}
+#try{display:block;font-size:13px;color:var(--muted);margin-top:18px;text-align:left}
 </style>
-<section class="count">
+<section class="hello">
+  <div class="card reveal">
+    <svg class="ico" data-i="heart"></svg>
+    <p class="kicker">Эрхэм <span id="guest">зочин</span> танаа</p>
+    <p>Хоёр зүрх нэг зам сонгож, шинэ гал голомтоо бадраах баярт үдшээ тантай хамт тэмдэглэхийг хүсэж, хүндэтгэн урьж байна.</p>
+  </div>
+  <label id="try" for="gin">Жишээ: зочны нэр бичээд дээрх урилгыг харна уу<input type="text" id="gin" maxlength="40" placeholder="Болд ахын гэр бүл"></label>
+</section>
+
+<style>
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ring{position:relative;aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 0 6px rgba(243,204,107,.5))}
+.ring circle{fill:none;stroke-width:3}
+.ring .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:176;transition:stroke-dashoffset .5s}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 23px var(--disp);color:var(--cream);font-variant-numeric:tabular-nums}
+.ring+small{display:block;margin-top:6px;color:var(--muted);font-size:13px}
+</style>
+<section>
+  <p class="kicker">Тэр өдөр ойртож байна</p>
   <h2 id="countTitle">Хурим хүртэл</h2>
-  <div class="grid">
-    <div><b id="cd">–</b><small>өдөр</small></div>
-    <div><b id="ch">–</b><small>цаг</small></div>
-    <div><b id="cm">–</b><small>минут</small></div>
-    <div><b id="cs">–</b><small>секунд</small></div>
+  <div class="rings" id="rings"></div>
+</section>
+
+<style>
+.tl{list-style:none;text-align:left;position:relative}
+.tl::before{content:"";position:absolute;left:25px;top:8px;bottom:8px;width:2px;background:linear-gradient(transparent,var(--gold),transparent)}
+.tl li{display:flex;gap:18px;align-items:center;padding:11px 0}
+.tl .dot{position:relative;width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:#1c1f50;border:1px solid var(--gold-deep);color:var(--gold);box-shadow:0 0 20px rgba(243,204,107,.32)}
+.tl time{display:block;font:600 14px var(--body);color:var(--gold);font-variant-numeric:tabular-nums}
+.days{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;font-size:14px;margin:12px 0 18px;font-variant-numeric:tabular-nums}
+.days span{position:relative;isolation:isolate;height:38px;display:flex;align-items:center;justify-content:center}
+.days .head{color:var(--muted);font-size:12px}
+.days .on{color:#1a1430;font-weight:600}
+.days .on::before{content:"";position:absolute;z-index:-1;width:36px;height:36px;border-radius:50%;background:radial-gradient(#fff0b8,#d9a843);box-shadow:0 0 22px var(--gold);animation:pulse 1.6s ease-in-out infinite}
+</style>
+<section id="plan">
+  <p class="kicker">Үдшийн дараалал</p>
+  <h2>Ёслолын хөтөлбөр</h2>
+  <ol class="tl" id="timeline"></ol>
+  <div class="card reveal" style="margin-top:26px">
+    <b id="calTitle">2027 оны 6-р сар</b>
+    <div class="days" id="days"></div>
+    <a class="btn ghost" id="addcal" target="_blank" rel="noopener"><svg class="ico" data-i="calendar"></svg>Google Calendar-т нэмэх</a>
   </div>
 </section>
 
-<section>
-  <h2>Эрхэм хүндэт зочин танаа</h2>
-  <div class="rule"></div>
-  <p>Хоёр зүрх нэг зам сонгож, шинэ гал голомтоо бадраах баярт өдрөө тантай хамт тэмдэглэхийг хүсэж байна.</p>
-  <p style="margin-top:12px">Манай хуримын ёслолд морилон саатахыг хүндэтгэн урьж байна.</p>
-</section>
-
 <style>
-.cal{background:var(--card)}
-.cal .days{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-variant-numeric:tabular-nums;font-size:15px;margin:16px 0}
-.cal .days span{height:38px;display:flex;align-items:center;justify-content:center}
-.cal .days .head{color:var(--ink-soft);font-size:13px}
-.cal .days .on span,.cal .days span.on{background:var(--coral);color:#fff;border-radius:50%;width:38px;justify-self:center;font-weight:600}
+.map{display:block;width:100%;height:auto;border-radius:12px;margin:16px 0}
+.pin{animation:hop 1.4s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-9px)}}
+.sw{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.sw div{width:64px;font-size:12px;color:var(--muted)}
+.sw i{display:block;width:48px;height:48px;margin:0 auto 6px;border-radius:50%;border:2px solid rgba(255,255,255,.5);box-shadow:0 0 16px rgba(255,255,255,.12)}
 </style>
-<section class="cal">
-  <h2 id="calTitle">2027 оны 6-р сар</h2>
-  <div class="days" id="days"></div>
-  <p><b data-f="dateLong">6-р сарын 12, Бямба гараг, 12:00 цагт</b></p>
-</section>
-
-<section>
-  <h2>Хаяг</h2>
-  <div class="rule"></div>
-  <p><b data-f="venue">«Наран» хүлээн авалтын танхим</b></p>
-  <p class="muted" data-f="address" style="margin-bottom:20px">Улаанбаатар хот (жишээ хаяг)</p>
-  <a class="btn" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Ulaanbaatar" target="_blank" rel="noopener">Газрын зургаар нээх</a>
+<section id="place">
+  <p class="kicker">Биднийг эндээс олоорой</p>
+  <h2>Байршил</h2>
+  <div class="card reveal">
+    <b data-f="venue">«Наран» хүлээн авалтын танхим</b>
+    <p data-f="address" style="color:var(--muted);font-size:14px">Улаанбаатар хот (жишээ хаяг)</p>
+    <svg class="map" viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="#1a2152"/><path d="M-10 108C70 96 110 130 180 104S270 60 330 70" stroke="#3b4a8c" stroke-width="16" fill="none"/><path d="M60-10L100 160M215-10L190 160M-10 42H330" stroke="#566099" stroke-width="5" fill="none"/><g fill="#28316a"><rect x="12" y="8" width="38" height="24"/><rect x="118" y="56" width="52" height="30"/><rect x="236" y="96" width="60" height="36"/><rect x="238" y="8" width="52" height="22"/></g><g class="pin"><path d="M200 82s18-16 18-31a18 18 0 10-36 0c0 15 18 31 18 31z" fill="#f3cc6b"/><circle cx="200" cy="51" r="7" fill="#1a1430"/></g></svg>
+    <a class="btn" id="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Ulaanbaatar"><svg class="ico" data-i="pin"></svg>Газрын зургаар нээх</a>
+  </div>
+  <p class="kicker" style="margin-top:38px">Хувцаслалтын өнгө</p>
+  <p style="margin-bottom:16px;font-size:14px;color:var(--muted)">Доорх өнгөнөөс сонговол зураг илүү гоё гарна</p>
+  <div class="sw" id="colors"></div>
 </section>
 
 <style>
-.gal{background:var(--card);padding-left:0;padding-right:0}
-.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 11%;scrollbar-width:none}
+.gal{padding-left:0;padding-right:0}
+.track{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 15%;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;background:var(--line)}
-.slide svg,.slide img{width:100%;height:100%;object-fit:cover;display:block}
-.slide figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(12,21,40,.65);color:#fff;font-size:13px;padding:8px}
-.nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:16px}
-.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--ink)}
-#pos{font-variant-numeric:tabular-nums;font-size:14px;min-width:44px}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:3/4;border:1px solid rgba(243,204,107,.45);border-radius:16px;overflow:hidden;padding:0;background:#151d45;cursor:zoom-in;transition:transform .15s,opacity .15s}
+.slide svg,.slide img{display:block;width:100%;height:100%;object-fit:cover}
+.nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:10px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-deep);background:none;color:var(--gold);font-size:22px;cursor:pointer}
+#lb{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,6,18,.94);cursor:zoom-out;border:0;width:100%}
+#lb.open{display:flex}
+#lb>span{display:block;width:min(100%,430px);aspect-ratio:3/4;max-height:92%;border-radius:14px;overflow:hidden}
+#lb svg,#lb img{width:100%;height:100%;object-fit:contain}
 </style>
-<section class="gal">
-  <h2>Бидний дурсамж</h2>
+<section class="gal" id="photos">
+  <p class="kicker">Дурсамжийн цомог</p>
+  <h2>Бидний мөчүүд</h2>
   <div class="track" id="track" tabindex="0" aria-label="Зургийн цомог"></div>
-  <div class="nav">
-    <button type="button" id="prev" aria-label="Өмнөх зураг">‹</button>
-    <span id="pos">1 / 4</span>
-    <button type="button" id="next" aria-label="Дараагийн зураг">›</button>
+  <div class="nav"><button type="button" id="prev" aria-label="Өмнөх зураг">‹</button><span id="pos">1 / 5</span><button type="button" id="next" aria-label="Дараагийн зураг">›</button></div>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px">Зураг дээр дарж томруулна. Энд таны зургууд орно.</p>
+</section>
+
+<style>
+.gift .ico{width:42px;height:42px;color:var(--gold)}
+.acct{font:500 24px var(--disp);letter-spacing:2px;color:var(--cream);margin:6px 0 14px;user-select:all}
+</style>
+<section class="gift" id="giftbox">
+  <div class="card reveal">
+    <svg class="ico" data-i="gift"></svg>
+    <h2 style="margin:4px 0 6px">Бэлгийн данс</h2>
+    <p id="bank" style="font-size:14px;color:var(--muted)"></p>
+    <p class="acct" id="acct"></p>
+    <button class="btn ghost" type="button" id="copy"><svg class="ico" data-i="copy" style="width:18px;height:18px"></svg><span>Дансны дугаар хуулах</span></button>
   </div>
 </section>
 
 <style>
 form{display:grid;gap:12px;text-align:left}
-label.f{font-weight:500;font-size:14px}
-input[type=text],textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:4px;padding:13px;font:400 16px var(--body);background:var(--card);color:var(--ink)}
+label.f,legend{font-weight:500;font-size:14px}
 fieldset{border:0;display:grid;gap:8px}
-legend{font-weight:500;font-size:14px;margin-bottom:8px}
-.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:13px;cursor:pointer}
-.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.opt input{accent-color:var(--ink);width:18px;height:18px}
-.status{min-height:22px;font-size:14px;color:var(--coral);text-align:center}
+legend{margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid rgba(169,176,214,.35);border-radius:12px;padding:13px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--gold);background:rgba(243,204,107,.14);box-shadow:0 0 20px rgba(243,204,107,.2)}
+.opt input{accent-color:var(--gold);width:18px;height:18px}
+.status{min-height:22px;font-size:14px;color:var(--gold);text-align:center}
 </style>
-<section>
-  <h2>Ирэх эсэхээ мэдэгдэнэ үү</h2>
-  <div class="rule"></div>
-  <form id="rsvp">
+<section id="answer">
+  <p class="kicker">Хариугаа өгөөрэй</p>
+  <h2>Та ирэх үү?</h2>
+  <form id="rsvp" class="card">
     <label class="f" for="rname">Таны нэр<input type="text" id="rname" name="name" maxlength="80" required autocomplete="name"></label>
-    <fieldset>
-      <legend>Таны хариу</legend>
+    <fieldset><legend>Таны хариу</legend>
       <label class="opt"><input type="radio" name="answer" value="Очно" required> Очно</label>
       <label class="opt"><input type="radio" name="answer" value="Ханьтайгаа очно"> Ханьтайгаа очно</label>
       <label class="opt"><input type="radio" name="answer" value="Очиж чадахгүй"> Очиж чадахгүй</label>
     </fieldset>
-    <button class="btn" type="submit">Хариу илгээх</button>
+    <button class="btn" type="submit"><svg class="ico" data-i="mail"></svg>Хариу илгээх</button>
     <p class="status" role="status"></p>
   </form>
 </section>
 
 <style>
-.wishes{background:var(--card)}
-#list{display:grid;gap:10px;margin-bottom:28px;text-align:left}
-.wish{border-left:3px solid var(--gold);background:var(--paper);padding:12px 14px;overflow-wrap:anywhere}
-.wish b{display:block;font-size:13px;color:var(--ink-soft);margin-top:4px}
-.wish img{max-width:100%;border-radius:4px;margin-top:8px;display:block}
-input[type=file]{display:block;margin-top:6px;font:400 14px var(--body);max-width:100%}
+#list{display:grid;gap:10px;margin-bottom:20px;text-align:left}
+.wish{border:1px solid rgba(243,204,107,.22);border-left:3px solid var(--gold);border-radius:12px;background:rgba(255,255,255,.05);padding:12px 14px;overflow-wrap:anywhere}
+.wish b{display:block;font:600 19px var(--script);color:var(--gold)}
+.wish img{display:block;max-width:100%;border-radius:8px;margin-top:8px}
+input[type=file]{display:block;margin-top:6px;max-width:100%;font:400 14px var(--body);color:var(--muted)}
+.lantern{position:fixed;z-index:25;bottom:-90px;width:46px;height:62px;border-radius:46% 46% 24% 24%;background:radial-gradient(circle at 50% 78%,#fff3b0,#ffa63d 45%,#c9452c);box-shadow:0 0 34px 12px rgba(255,160,60,.55);pointer-events:none;animation:fly 6s ease-in forwards}
+@keyframes fly{30%{margin-left:28px}65%{margin-left:-22px}100%{transform:translateY(-120vh) scale(.45)}}
 </style>
-<section class="wishes">
+<section>
+  <p class="kicker">Ерөөл бүр нэг дэнлүү хөөргөнө</p>
   <h2>Сэтгэлийн үг</h2>
-  <div class="rule"></div>
   <div id="list"></div>
-  <form id="wish">
+  <form id="wish" class="card">
     <label class="f" for="wname">Таны нэр<input type="text" id="wname" name="name" maxlength="80" required></label>
     <label class="f" for="wmsg">Ерөөл<textarea id="wmsg" name="message" rows="3" maxlength="500" required></textarea></label>
     <label class="f" for="wphoto">Зураг хавсаргах (заавал биш)<input type="file" id="wphoto" accept="image/*"></label>
-    <button class="btn" type="submit">Ерөөл үлдээх</button>
+    <button class="btn" type="submit"><svg class="ico" data-i="spark"></svg>Дэнлүү хөөргөх</button>
     <p class="status" role="status"></p>
   </form>
 </section>
 
-<section class="count">
-  <h2>Таныг хүлээж байна</h2>
+<section id="end">
+  <div class="lights" data-lights="1"></div>
+  <p class="kicker" style="font-size:36px;margin-top:40px">Таныг хүлээж байна</p>
   <p><span data-f="groom">Тэмүүлэн</span> &amp; <span data-f="bride">Номин</span></p>
-  <p style="font-size:12px;opacity:.7;margin-top:18px">Жишээ загвар. Нэр, огноо, хаяг зохиомол.</p>
+  <button class="btn ghost" type="button" id="boom" style="margin:18px 0"><svg class="ico" data-i="spark"></svg>Салют буудуулах</button>
+  <p style="font-size:12px;color:var(--muted)">Жишээ загвар. Нэр, огноо, хаяг, данс зохиомол.</p>
 </section>
 </main>
 
+<button id="lb" type="button" aria-label="Зургийг хаах"><span></span></button>
+
 <style>
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
-#music{position:fixed;z-index:20;right:max(14px,calc(50% - 216px));bottom:18px;width:50px;height:50px;border-radius:50%;border:2px solid var(--gold-soft);background:var(--ink);color:var(--gold-soft);font-size:20px;cursor:pointer}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+#dock{position:fixed;z-index:20;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:99px;background:rgba(18,22,56,.9);backdrop-filter:blur(10px);border:1px solid rgba(243,204,107,.35);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#dock button{width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--muted);cursor:pointer}
+#dock button.active{background:var(--gold);color:#1a1430}
+#music{margin-left:6px;border-left:1px solid rgba(243,204,107,.35)!important;color:var(--gold)!important}
+#music[aria-pressed=true] .ico{animation:pulse .76s ease-in-out infinite}
 </style>
 <canvas id="fx" aria-hidden="true"></canvas>
-<button id="music" type="button" aria-label="Дуу тоглуулах" aria-pressed="false">♪</button>
+<nav id="dock" aria-label="Цэс">
+  <button type="button" data-go="top" aria-label="Нүүр" class="active"><svg class="ico" data-i="home"></svg></button>
+  <button type="button" data-go="plan" aria-label="Хөтөлбөр"><svg class="ico" data-i="calendar"></svg></button>
+  <button type="button" data-go="place" aria-label="Байршил"><svg class="ico" data-i="pin"></svg></button>
+  <button type="button" data-go="photos" aria-label="Зураг"><svg class="ico" data-i="image"></svg></button>
+  <button type="button" data-go="answer" aria-label="Хариу өгөх"><svg class="ico" data-i="mail"></svg></button>
+  <button type="button" id="music" aria-label="Дуу тоглуулах" aria-pressed="false"><svg class="ico" data-i="music"></svg></button>
+</nav>
 
 <script>
 /* ===== ЗӨВХӨН ЭНЭ ХЭСГИЙГ ӨӨРЧИЛНӨ ===== */
 const CONFIG = {
+  demo: true,                  // бодит урилгад false болгоно
   groom: "Тэмүүлэн",
   bride: "Номин",
-  date: "2027-06-12",          // жил-сар-өдөр
+  date: "2027-06-12",
   time: "12:00",               // Улаанбаатарын цаг
   venue: "«Наран» хүлээн авалтын танхим",
   address: "Улаанбаатар хот (жишээ хаяг)",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Ulaanbaatar",
-  musicUrl: "",                // жишээ: "music.mp3" (хоосон бол энгийн аялгуу тоглоно)
-  photos: [],                  // жишээ: ["1.webp","2.webp","3.webp"]
-  scriptUrl: ""                // Apps Script Web app URL (хоосон бол жишээ горим)
+  schedule: [
+    ["11:00", "door",   "Зочид угтах"],
+    ["12:00", "heart",  "Хуримын ёслол"],
+    ["13:00", "feast",  "Найр, зоог"],
+    ["15:00", "music",  "Дуу хуур, бүжиг"],
+    ["18:00", "camera", "Дурсгалын зураг"]
+  ],
+  colors: [["#25356f","Гүн хөх"],["#d4a23c","Алтлаг"],["#f2e6c8","Цөцгий"],["#9b3a49","Хүрэн улаан"]],
+  gift: { bank: "Банкны нэр, эзэмшигчийн нэр", account: "XXXX XXXX XX" },  // хэрэггүй бол null
+  musicUrl: "",                // "music.mp3" (хоосон бол зохиосон аялгуу)
+  photos: [],                  // ["1.webp","2.webp"]
+  scriptUrl: ""                // Apps Script Web app URL
 };
 /* ======================================== */
 
 const $ = id => document.getElementById(id);
+const all = q => document.querySelectorAll(q);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Icon */
+const ICONS = {
+  home:'<path d="M3 11l9-7 9 7M6 10v10h12V10"/>',
+  calendar:'<path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/>',
+  pin:'<path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  image:'<path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="9" cy="9" r="1.4"/>',
+  mail:'<path d="M3 6h18v13H3zM3 7l9 7 9-7"/>',
+  music:'<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',
+  heart:'<path d="M12 20S3 14.5 3 8.8A4.6 4.6 0 0112 7a4.6 4.6 0 019 1.800C21 14.500 12 20 12 20z"/>',
+  door:'<path d="M6 21V4h12v17M3 21h18"/><circle cx="14.5" cy="13" r=".8"/>',
+  feast:'<path d="M7 3v18M4 3v5a3 3 0 006 0V3M18 21V3c-3 2-4 5-4 10h4"/>',
+  camera:'<path d="M3 8h5l2-3h4l2 3h5v11H3z"/><circle cx="12" cy="13" r="3.5"/>',
+  gift:'<path d="M5 11h14v10H5zM3 7h18v4H3zM12 7v14M12 7C7 7 6 3 8.5 3S12 7 12 7s1-4 3.500-4S17 7 12 7"/>',
+  copy:'<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>',
+  spark:'<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>'
+};
+function icon(el, name){ el.setAttribute("viewBox", "0 0 24 24"); el.setAttribute("aria-hidden", "true"); el.innerHTML = ICONS[name]; }
+all("[data-i]").forEach(el => icon(el, el.dataset.i));
+
+/* Текст */
 const [Y, M, D] = CONFIG.date.split("-").map(Number);
-const weekday = ["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"][new Date(Date.UTC(Y, M-1, D)).getUTCDay()];
 const target = new Date(`${CONFIG.date}T${CONFIG.time}:00+08:00`).getTime();
-
-const text = { ...CONFIG,
-  dateShort: CONFIG.date.replaceAll("-", "."),
-  dateLong: `${M}-р сарын ${D}, ${weekday} гараг, ${CONFIG.time} цагт` };
-document.querySelectorAll("[data-f]").forEach(el => el.textContent = text[el.dataset.f]);
+const text = { ...CONFIG, dateShort: CONFIG.date.replaceAll("-", ".") };
+all("[data-f]").forEach(el => el.textContent = text[el.dataset.f]);
 $("map").href = CONFIG.mapUrl;
-$("calTitle").textContent = `${Y} оны ${M}-р сар`;
+const utc = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, "");
+$("addcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action:"TEMPLATE", text:`${CONFIG.groom} & ${CONFIG.bride}: хурим`, dates:`${utc(target)}/${utc(target + 6*36e5)}`, location:`${CONFIG.venue}, ${CONFIG.address}` });
 
-/* Календарь, даваагаас эхэлнэ */
-const first = (new Date(Date.UTC(Y, M-1, 1)).getUTCDay() + 6) % 7;
-const total = new Date(Date.UTC(Y, M, 0)).getUTCDate();
-const cell = (t, c="") => { const s = document.createElement("span"); s.textContent = t; s.className = c; $("days").append(s); };
-["Да","Мя","Лх","Пү","Ба","Бя","Ня"].forEach(d => cell(d, "head"));
-for (let i = 0; i < first; i++) cell("");
-for (let d = 1; d <= total; d++) cell(d, d === D ? "on" : "");
+/* Зочны нэр: линкийн ард ?zochin=Нэр */
+const who = new URLSearchParams(location.search).get("zochin");
+if (who) $("guest").textContent = who.slice(0, 40);
+if (!CONFIG.demo || who) $("try").remove();
+else $("gin").oninput = e => $("guest").textContent = e.target.value.trim() || "зочин";
+
+/* Гэрлэн чимэглэл */
+function garland(rows){
+  const hue = ["#ffd66e","#ff9f6e","#fff4c9","#8fd8ff"];
+  let out = "";
+  for (let r = 0; r < rows; r++) {
+    const y = 4 + r*28, sag = 46 + r*16, spans = r ? [[-60,190],[190,470]] : [[-10,210],[210,410]];
+    spans.forEach(([a, b], s) => {
+      out += `<path d="M${a} ${y}Q${(a+b)/2} ${y+sag} ${b} ${y}" fill="none" stroke="#6a6f9c" stroke-width="1"/>`;
+      for (let i = 1; i < 8; i++) {
+        const t = i/8, x = a + (b-a)*t, py = y + 2*(1-t)*t*sag, c = hue[(i+r+s)%4], d = ((i*7+r*3+s*5)%11)/6;
+        out += `<g class="bulb" style="animation-delay:-${d}s"><circle cx="${x}" cy="${py+6}" r="9" fill="${c}" opacity=".2"/><circle cx="${x}" cy="${py+6}" r="3.6" fill="${c}"/></g>`;
+      }
+    });
+  }
+  return `<svg viewBox="0 0 400 ${rows*28+48}" aria-hidden="true">${out}</svg>`;
+}
+all("[data-lights]").forEach(el => el.innerHTML = garland(+el.dataset.lights));
+
+/* Тэнгэр, уулс, гэр */
+const svg = (vb, body, fit="xMidYMid slice") => `<svg viewBox="${vb}" preserveAspectRatio="${fit}" aria-hidden="true">${body}</svg>`;
+const stars = (n, h) => Array.from({length:n}, (_, i) => `<circle class="bulb" style="animation-delay:-${(i%9)/4}s;animation-duration:${2+i%4}s" cx="${(i*137.5)%400}" cy="${(i*83.7)%h}" r="${.6+(i%4)*.35}" fill="#fff"/>`).join("");
+const hills = (y, a="#2b2a66", b="#1b1e4c", c="#0d1230") => `<path d="M0 ${y}L70 ${y-62}L130 ${y-12}L220 ${y-88}L310 ${y-18}L360 ${y-48}L400 ${y-22}V600H0Z" fill="${a}"/><path d="M0 ${y+34}Q100 ${y-22} 210 ${y+30}T400 ${y+14}V600H0Z" fill="${b}"/><path d="M0 ${y+86}Q160 ${y+44} 400 ${y+82}V600H0Z" fill="${c}"/>`;
+const ger = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cy="30" rx="105" ry="26" fill="#ffbd55" opacity=".18"/><circle class="smoke" cx="4" cy="-44" r="6" fill="#cfd3ee"/><circle class="smoke" style="animation-delay:1.4s" cx="4" cy="-44" r="8" fill="#cfd3ee"/><circle class="smoke" style="animation-delay:2.7s" cx="4" cy="-44" r="5" fill="#cfd3ee"/><path d="M-62 0Q0-58 62 0Z" fill="#e9e4d8"/><rect x="-62" width="124" height="36" fill="#faf6ea"/><path d="M-62 9H62" stroke="#c9962f" stroke-width="3"/><rect x="-14" y="6" width="28" height="30" fill="#ffc861"/><path d="M0 6V36" stroke="#a8462f" stroke-width="2"/><rect x="-9" y="-39" width="18" height="11" fill="#c9962f"/></g>`;
+const wire = (x1, x2, y) => `<path d="M${x1} ${y}Q${(x1+x2)/2} ${y+30} ${x2} ${y}" fill="none" stroke="#7d82ad"/>` + [.15,.32,.5,.68,.85].map((t, i) => `<circle class="bulb" style="animation-delay:-${i/3}s" cx="${x1+(x2-x1)*t}" cy="${y+60*t*(1-t)+3}" r="3" fill="#ffd66e"/>`).join("");
+$("sky").innerHTML = svg("0 0 400 460", stars(75, 440));
+$("scene").innerHTML = svg("0 0 400 270", `${hills(130)}<path d="M52 150V232M348 150V232" stroke="#4a4f80" stroke-width="3"/>${wire(52,139,152)}${wire(261,348,152)}${ger(200,188)}`, "xMidYMax meet");
 
 /* Тоолуур */
+const units = [["өдөр",365],["цаг",24],["минут",60],["секунд",60]];
+$("rings").innerHTML = units.map(([n]) => `<div><div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" stroke="rgba(255,255,255,.12)"/><circle class="fg" cx="32" cy="32" r="28"/></svg><b></b></div><small>${n}</small></div>`).join("");
 function tick(){
-  const left = Math.max(0, target - Date.now()), s = Math.floor(left / 1000);
-  $("cd").textContent = Math.floor(s / 86400);
-  $("ch").textContent = Math.floor(s / 3600) % 24;
-  $("cm").textContent = Math.floor(s / 60) % 60;
-  $("cs").textContent = s % 60;
-  if (!left) $("countTitle").textContent = "Хуримын өдөр ирлээ";
+  const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60].forEach((v, i) => {
+    const box = $("rings").children[i];
+    box.querySelector("b").textContent = v;
+    box.querySelector(".fg").style.strokeDashoffset = 176 * (1 - Math.min(1, v / units[i][1]));
+  });
+  if (!s) $("countTitle").textContent = "Хуримын өдөр ирлээ";
 }
 tick(); setInterval(tick, 1000);
 
-/* Зурсан дүрслэл: бодит зураг ороогүй үед */
-const svg = (vb, body) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${body}</svg>`;
-const stars = n => Array.from({length:n}, (_, i) => `<circle cx="${(i*97)%400}" cy="${(i*53)%210}" r="${1+(i%3)*.5}" fill="#fff" opacity=".7"/>`).join("");
-const hills = y => `<path d="M0 ${y}Q80 ${y-80} 170 ${y-20}T400 ${y-40}V500H0Z" fill="#35507f"/><path d="M0 ${y+50}Q120 ${y-25} 230 ${y+35}T400 ${y+20}V500H0Z" fill="#223a62"/><path d="M0 ${y+110}Q150 ${y+55} 400 ${y+105}V500H0Z" fill="#14213d"/>`;
-const ger = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-48 0Q0-44 48 0Z" fill="#f4f1e8"/><rect x="-48" width="96" height="30" fill="#fff"/><path d="M-48 8H48" stroke="#b98a22" stroke-width="3"/><rect x="-10" y="7" width="20" height="23" fill="#a8462f"/><rect x="-7" y="-30" width="14" height="8" fill="#b98a22"/></g>`;
-$("scene").innerHTML = svg("0 0 400 340", `<rect width="400" height="340" fill="#e9c77b"/><circle cx="200" cy="130" r="70" fill="#fbeec6"/>${hills(210)}${ger(200,282)}`);
-const art = [
-  `<rect width="400" height="500" fill="#e9c77b"/><circle cx="270" cy="150" r="62" fill="#fbeec6"/>${hills(300)}`,
-  `<rect width="400" height="500" fill="#101c36"/>${stars(60)}${hills(330)}${ger(200,420)}`,
-  `<rect width="400" height="500" fill="#a8462f"/><g fill="none" stroke="#eedcae" stroke-width="14"><circle cx="160" cy="240" r="85"/><circle cx="245" cy="240" r="85"/></g>`,
-  `<rect width="400" height="500" fill="#cfe0ee"/>${hills(340)}` + Array.from({length:26}, (_, i) => `<circle cx="${(i*83)%390+5}" cy="${400+(i*37)%90}" r="${5+i%4}" fill="${i%2?"#eedcae":"#fff"}"/>`).join("")
-];
-const slides = CONFIG.photos.length ? CONFIG.photos : art;
-slides.forEach((item, i) => {
-  const f = document.createElement("figure"); f.className = "slide";
-  if (CONFIG.photos.length) { const img = new Image(); img.src = item; img.alt = `Зураг ${i+1}`; img.loading = "lazy"; f.append(img); }
-  else f.innerHTML = svg("0 0 400 500", item) + `<figcaption>Энд таны ${i+1}-р зураг орно</figcaption>`;
-  $("track").append(f);
+/* Хөтөлбөр, өнгө, календарь */
+CONFIG.schedule.forEach(([time, ic, title]) => {
+  const li = document.createElement("li"); li.className = "reveal";
+  li.innerHTML = `<span class="dot"><svg class="ico"></svg></span><span><time></time><b></b></span>`;
+  icon(li.querySelector("svg"), ic); li.querySelector("time").textContent = time; li.querySelector("b").textContent = title;
+  $("timeline").append(li);
 });
+CONFIG.colors.forEach(([c, n]) => { const d = document.createElement("div"), i = document.createElement("i"); i.style.background = c; d.append(i, n); $("colors").append(d); });
+$("calTitle").textContent = `${Y} оны ${M}-р сар`;
+const cell = (t, c="") => { const s = document.createElement("span"); s.textContent = t; s.className = c; $("days").append(s); };
+["Да","Мя","Лх","Пү","Ба","Бя","Ня"].forEach(d => cell(d, "head"));
+for (let i = (new Date(Date.UTC(Y, M-1, 1)).getUTCDay()+6)%7; i > 0; i--) cell("");
+for (let d = 1; d <= new Date(Date.UTC(Y, M, 0)).getUTCDate(); d++) cell(d, d === D ? "on" : "");
+
+/* Бэлгийн данс */
+if (!CONFIG.gift) $("giftbox").remove();
+else {
+  $("bank").textContent = CONFIG.gift.bank; $("acct").textContent = CONFIG.gift.account;
+  $("copy").onclick = async () => { const label = $("copy").querySelector("span");
+    try { await navigator.clipboard.writeText(CONFIG.gift.account); label.textContent = "Хуулагдлаа"; }
+    catch { label.textContent = "Дугаарыг дарж сонгоод хуулна уу"; } };
+}
 
 /* Цомог */
+const lanterns = Array.from({length:9}, (_, i) => `<g class="bulb" style="animation-delay:-${i/3}s;animation-duration:3s" transform="translate(${40+(i*113)%320} ${50+(i*71)%270}) scale(${.6+(i%3)*.3})"><ellipse rx="26" ry="30" fill="#ffa63d" opacity=".28"/><path d="M-13-10Q-13-24 0-24T13-10L9 16H-9Z" fill="#ffc05a"/></g>`).join("");
+const art = [
+  `<rect width="400" height="533" fill="#f2a56b"/><circle cx="200" cy="230" r="90" fill="#ffe3a6"/>${hills(330,"#b4566a","#6c3566","#2a1f4f")}`,
+  `<rect width="400" height="533" fill="#101640"/>${stars(70,330)}${hills(360)}${ger(200,430)}`,
+  `<rect width="400" height="533" fill="#5c2447"/>${stars(30,520)}<g fill="none" stroke="#f3cc6b" stroke-width="13"><circle cx="160" cy="260" r="80"/><circle cx="240" cy="260" r="80"/></g><path d="M200 120l22 26-22 26-22-26z" fill="#fff4da"/>`,
+  `<rect width="400" height="533" fill="#1c2058"/>${stars(30,200)}${lanterns}${hills(440)}`,
+  `<rect width="400" height="533" fill="#bcdcf2"/><circle cx="310" cy="100" r="46" fill="#fff6d0"/>${hills(300,"#8fbb9c","#5f9877","#356a55")}` + Array.from({length:34}, (_, i) => `<circle cx="${(i*83)%390+5}" cy="${405+(i*37)%120}" r="${5+i%5}" fill="${["#fff4da","#f3cc6b","#f08f84"][i%3]}"/>`).join("")
+];
 const track = $("track");
-const current = () => { const mid = track.scrollLeft + track.clientWidth/2; let best = 0, gap = Infinity;
-  [...track.children].forEach((c, i) => { const g = Math.abs(c.offsetLeft - track.offsetLeft + c.offsetWidth/2 - mid); if (g < gap) { gap = g; best = i; } }); return best; };
-function go(i){
-  const n = track.children.length, c = track.children[(i + n) % n];
-  track.scrollTo({ left: c.offsetLeft - track.offsetLeft - (track.clientWidth - c.offsetWidth)/2, behavior: "smooth" });
+(CONFIG.photos.length ? CONFIG.photos : art).forEach((item, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "slide"; b.setAttribute("aria-label", `Зураг ${i+1} томруулах`);
+  if (CONFIG.photos.length) { const img = new Image(); img.src = item; img.alt = ""; b.append(img); } else b.innerHTML = svg("0 0 400 533", item);
+  b.onclick = () => { $("lb").firstElementChild.innerHTML = b.innerHTML; $("lb").classList.add("open"); $("lb").focus(); };
+  track.append(b);
+});
+$("lb").onclick = () => $("lb").classList.remove("open");
+addEventListener("keydown", e => { if (e.key === "Escape") $("lb").classList.remove("open"); });
+let now = 0;
+function paint(){
+  const mid = track.scrollLeft + track.clientWidth/2; let gap = 1e9;
+  [...track.children].forEach((c, i) => { const g = Math.abs(c.offsetLeft - track.offsetLeft + c.offsetWidth/2 - mid), k = Math.min(1, g / c.offsetWidth);
+    c.style.transform = `scale(${1 - k*.13})`; c.style.opacity = 1 - k*.45; if (g < gap) { gap = g; now = i; } });
+  $("pos").textContent = `${now+1} / ${track.children.length}`;
 }
-const showPos = () => $("pos").textContent = `${current()+1} / ${track.children.length}`;
-track.addEventListener("scroll", showPos, { passive: true }); showPos();
-$("prev").onclick = () => go(current() - 1);
-$("next").onclick = () => go(current() + 1);
-track.onkeydown = e => { if (e.key === "ArrowRight") { e.preventDefault(); go(current()+1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(current()-1); } };
+function go(i){ const n = track.children.length, c = track.children[(i+n)%n]; track.scrollTo({ left: c.offsetLeft - track.offsetLeft - (track.clientWidth - c.offsetWidth)/2, behavior: "smooth" }); }
+track.addEventListener("scroll", paint, { passive:true }); paint(); addEventListener("resize", paint);
+$("prev").onclick = () => go(now-1); $("next").onclick = () => go(now+1);
+track.onkeydown = e => { if (e.key === "ArrowRight") { e.preventDefault(); go(now+1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(now-1); } };
 
-/* Дуу: musicUrl байвал файл, үгүй бол Web Audio аялгуу */
-let audio, ctx, timer, step = 0, playing = false;
-const notes = [392,440,523.25,587.33,523.25,440,392,329.63,293.66,329.63,392,440,392,329.63,293.66,261.63];
-function pluck(){
-  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
-  o.type = "triangle"; o.frequency.value = notes[step++ % notes.length];
-  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.09, t+.03); g.gain.exponentialRampToValueAtTime(.0001, t+1.4);
-  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+1.5);
+/* Гэрэлт цох, дэлбээ, салют */
+const cv = $("fx"), g = cv.getContext("2d");
+let W, H;
+function size(){ const r = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W*r; cv.height = H*r; g.setTransform(r,0,0,r,0,0); }
+size(); addEventListener("resize", size);
+const flies = Array.from({length:22}, () => ({ x:Math.random(), y:Math.random(), v:.0002+Math.random()*.0006, p:Math.random()*7 }));
+const petals = Array.from({length:9}, () => ({ x:Math.random(), y:Math.random(), v:.0006+Math.random()*.0008, p:Math.random()*7 }));
+let sparks = [];
+function burst(x, y){
+  const c = ["#ffd66e","#ff8f7e","#8fd8ff","#fff4c9","#c7a2ff"][Math.floor(Math.random()*5)];
+  for (let i = 0; i < 54; i++) { const a = i/54*6.283, v = 1.4 + Math.random()*3; sparks.push({ x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, c }); }
 }
-function setUI(on){ playing = on; $("music").textContent = on ? "❚❚" : "♪"; $("music").setAttribute("aria-pressed", on); $("music").setAttribute("aria-label", on ? "Дуу зогсоох" : "Дуу тоглуулах"); }
+function show(n){ if (still) return; for (let i = 0; i < n; i++) setTimeout(() => burst(W*(.18+Math.random()*.64), H*(.14+Math.random()*.4)), i*320); }
+function frame(){
+  g.clearRect(0,0,W,H);
+  for (const f of flies) { f.y = (f.y - f.v + 1) % 1; f.p += .025; const x = f.x*W + Math.sin(f.p*.7)*18, y = f.y*H, a = .35 + Math.sin(f.p)*.3;
+    g.fillStyle = `rgba(255,214,110,${a*.22})`; g.beginPath(); g.arc(x,y,7,0,7); g.fill(); g.fillStyle = `rgba(255,236,170,${a})`; g.beginPath(); g.arc(x,y,1.8,0,7); g.fill(); }
+  g.fillStyle = "rgba(244,150,140,.6)";
+  for (const f of petals) { f.y = (f.y + f.v) % 1.05; f.p += .02; g.beginPath(); g.ellipse(f.x*W + Math.sin(f.p)*26, f.y*H, 5, 2.6, f.p, 0, 7); g.fill(); }
+  sparks = sparks.filter(s => s.life > 0);
+  for (const s of sparks) { s.x += s.vx; s.y += s.vy; s.vy += .035; s.vx *= .982; s.vy *= .982; s.life -= .013;
+    g.globalAlpha = Math.max(0, s.life); g.strokeStyle = s.c; g.lineWidth = 2.4; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - s.vx*3, s.y - s.vy*3); g.stroke(); }
+  g.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+if (!still) frame();
+$("boom").onclick = () => show(7);
+
+/* Дуу */
+let audio, ctx, out, timer, step = 0, playing = false;
+const chords = [[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,392]];
+function tone(f, type, vol, len){
+  const o = ctx.createOscillator(), a = ctx.createGain(), t = ctx.currentTime;
+  o.type = type; o.frequency.value = f;
+  a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(vol, t+.04); a.gain.exponentialRampToValueAtTime(.0001, t+len);
+  o.connect(a).connect(out); o.start(t); o.stop(t+len+.1);
+}
+function beat(){
+  const c = chords[Math.floor(step/8)%4], i = step%8;
+  if (!i) { tone(c[0]/2, "sine", .09, 3.2); tone(c[2]/2, "sine", .05, 3.2); }
+  tone(c[[0,1,2,3,2,1,2,3][i]]*2, "triangle", .04, 1.1);
+  step++;
+}
+function setUI(on){ playing = on; $("music").setAttribute("aria-pressed", on); $("music").setAttribute("aria-label", on ? "Дуу зогсоох" : "Дуу тоглуулах"); $("music").style.opacity = on ? 1 : .45; }
 async function play(){
   try {
-    if (CONFIG.musicUrl) { audio ||= Object.assign(new Audio(CONFIG.musicUrl), { loop: true }); await audio.play(); }
-    else { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume(); clearInterval(timer); pluck(); timer = setInterval(pluck, 620); }
+    if (CONFIG.musicUrl) { audio ||= Object.assign(new Audio(CONFIG.musicUrl), { loop:true }); await audio.play(); }
+    else {
+      if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); out = ctx.createGain(); out.connect(ctx.destination);
+        const d = ctx.createDelay(), fb = ctx.createGain(); d.delayTime.value = .38; fb.gain.value = .32; out.connect(d); d.connect(fb); fb.connect(d); fb.connect(ctx.destination); }
+      await ctx.resume(); clearInterval(timer); beat(); timer = setInterval(beat, 380);
+    }
     setUI(true);
   } catch { setUI(false); }
 }
-function pause(){ audio?.pause(); clearInterval(timer); setUI(false); }
+function pause(){ audio?.pause(); clearInterval(timer); ctx?.suspend(); setUI(false); }
 $("music").onclick = () => playing ? pause() : play();
 document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); });
 
-$("open").onclick = () => { $("cover").classList.add("gone"); document.body.classList.remove("locked"); play(); };
+/* Захидал нээх */
+$("envelope").onclick = () => {
+  $("envelope").disabled = true; play();
+  const done = () => { $("cover").classList.add("gone"); document.body.classList.remove("locked"); show(5); };
+  if (still) return done();
+  $("envelope").classList.add("opening"); setTimeout(done, 1900);
+};
 
-/* Унаж буй алтан дэлбээ */
-const cv = $("fx"), c2 = cv.getContext("2d");
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function size(){ cv.width = innerWidth; cv.height = innerHeight; }
-size(); addEventListener("resize", size);
-const bits = Array.from({length:16}, () => ({ x:Math.random(), y:Math.random(), r:3+Math.random()*4, v:.0004+Math.random()*.0008, p:Math.random()*6 }));
-function fall(){
-  c2.clearRect(0, 0, cv.width, cv.height); c2.fillStyle = "rgba(214,170,74,.65)";
-  for (const b of bits) { b.y = (b.y + b.v) % 1.05; b.p += .018;
-    c2.beginPath(); c2.ellipse(b.x*cv.width + Math.sin(b.p)*22, b.y*cv.height, b.r, b.r*.45, b.p, 0, 7); c2.fill(); }
-  requestAnimationFrame(fall);
-}
-if (!still) fall();
+/* Гүйлгэх үеийн хөдөлгөөн, цэс */
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }));
+all(".reveal").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) seen.observe(el); });
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) all("#dock [data-go]").forEach(b => b.classList.toggle("active", b.dataset.go === e.target.id)); }), { rootMargin:"-45% 0px -45% 0px" });
+all("#dock [data-go]").forEach(b => { spy.observe($(b.dataset.go)); b.onclick = () => $(b.dataset.go).scrollIntoView({ behavior:"smooth" }); });
+const finale = new IntersectionObserver(es => { if (es[0].isIntersecting && !document.body.classList.contains("locked")) { show(6); finale.disconnect(); } }, { threshold:.6 });
+finale.observe($("end"));
 
 /* Илгээх */
 async function send(data){
-  if (!CONFIG.scriptUrl) return { demo: true };
-  const res = await fetch(CONFIG.scriptUrl, { method: "POST", body: new URLSearchParams(data) });
-  const out = await res.json();
-  if (!out.ok) throw new Error(out.error);
-  return out;
+  if (!CONFIG.scriptUrl) return { demo:true };
+  const res = await fetch(CONFIG.scriptUrl, { method:"POST", body:new URLSearchParams(data) });
+  const r = await res.json(); if (!r.ok) throw new Error(r.error); return r;
 }
 async function submit(form, work){
   const btn = form.querySelector("[type=submit]"), st = form.querySelector(".status");
@@ -320,40 +530,31 @@ async function submit(form, work){
   btn.disabled = false;
 }
 $("rsvp").onsubmit = e => { e.preventDefault(); const f = e.target;
-  submit(f, async () => {
-    const out = await send({ type:"rsvp", name:f.elements.name.value, answer:f.elements.answer.value });
-    return out.demo ? "Жишээ горим: хариу хадгалагдаагүй." : "Баярлалаа, хариуг хүлээн авлаа.";
-  });
+  submit(f, async () => { const answer = f.elements.answer.value, r = await send({ type:"rsvp", name:f.elements.name.value, answer });
+    if (answer !== "Очиж чадахгүй") show(6);
+    return r.demo ? "Жишээ горим: хариу хадгалагдаагүй." : "Баярлалаа, хариуг хүлээн авлаа."; });
 };
-
 function addWish(w){
-  const d = document.createElement("div"); d.className = "wish";
-  const p = document.createElement("p"); p.textContent = w.message;
-  const b = document.createElement("b"); b.textContent = w.name; d.append(p, b);
+  const d = document.createElement("div"), p = document.createElement("p"), b = document.createElement("b");
+  d.className = "wish"; p.textContent = w.message; b.textContent = w.name; d.append(p, b);
   if (w.photo) { const i = new Image(); i.src = w.photo; i.alt = "Хавсаргасан зураг"; d.append(i); }
   $("list").prepend(d);
 }
+function lantern(){ if (still) return; for (let i = 0; i < 3; i++) { const l = document.createElement("div"); l.className = "lantern"; l.style.left = `${18+i*28}%`; l.style.animationDelay = `${i*.5}s`; document.body.append(l); setTimeout(() => l.remove(), 7800); } }
 function shrink(file){
-  return new Promise((ok, no) => {
-    const img = new Image(), url = URL.createObjectURL(file);
-    img.onload = () => { const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement("canvas");
-      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .8)); };
-    img.onerror = no; img.src = url;
-  });
+  return new Promise((ok, no) => { const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1280/Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .8)); };
+    img.onerror = no; img.src = url; });
 }
 $("wish").onsubmit = e => { e.preventDefault(); const f = e.target;
-  submit(f, async () => {
-    const data = { type:"wish", name:f.elements.name.value.trim(), message:f.elements.message.value.trim() };
-    const file = $("wphoto").files[0];
-    if (file) data.photo = await shrink(file);
-    const out = await send(data);
-    if (out.demo) { addWish(data); return "Жишээ горим: зөвхөн таны дэлгэц дээр нэмэгдлээ."; }
-    return "Баярлалаа. Хосууд шалгасны дараа харагдана.";
-  });
+  submit(f, async () => { const data = { type:"wish", name:f.elements.name.value.trim(), message:f.elements.message.value.trim() };
+    const file = $("wphoto").files[0]; if (file) data.photo = await shrink(file);
+    const r = await send(data); lantern();
+    if (r.demo) { addWish(data); return "Жишээ горим: зөвхөн таны дэлгэц дээр нэмэгдлээ."; }
+    return "Баярлалаа. Хосууд шалгасны дараа харагдана."; });
 };
 if (CONFIG.scriptUrl) fetch(CONFIG.scriptUrl).then(r => r.json()).then(o => o.wishes.forEach(addWish)).catch(() => {});
-else [{ name:"Жишээ зочин", message:"Өнө удаан жаргаарай!" }, { name:"Жишээ найз", message:"Гал голомт тань үргэлж дүрэлзэж байг." }].forEach(addWish);
+else addWish({ name:"Жишээ зочин", message:"Өнө удаан жаргаарай!" });
 </script>
 </body>
 </html>
