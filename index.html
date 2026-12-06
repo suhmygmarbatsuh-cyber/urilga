@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урилгын жишээ загвар</title>
+<meta property="og:title" content="Хуримын урилга">
+<meta property="og:description" content="Тэмүүлэн, Номин нарын хуримын ёслол">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/* Нэг багана: нүүр → нэр → тоолуур → урилга → календарь → хаяг → зураг → хариу → ерөөл */
+:root{--ink:#14213d;--ink-soft:#4b5874;--paper:#f2f4f8;--card:#fff;--gold:#b98a22;--gold-soft:#eedcae;--coral:#a8462f;--line:#d8dee9;
+--disp:"Lora",Georgia,serif;--body:"Golos Text",system-ui,-apple-system,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c1528;color:var(--ink);font:400 16px/1.6 var(--body)}
+body.locked{overflow:hidden}
+main{max-width:460px;margin:0 auto;background:var(--paper);overflow:hidden}
+section{padding:52px 24px;text-align:center}
+h2{font:italic 500 30px/1.25 var(--disp);margin-bottom:18px;text-wrap:balance}
+.rule{width:64px;height:10px;margin:0 auto 18px;background:linear-gradient(var(--gold),var(--gold)) center/100% 1px no-repeat;position:relative}
+.rule::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;background:var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
+.muted{color:var(--ink-soft);font-size:14px}
+.btn{display:inline-block;border:0;border-radius:4px;background:var(--ink);color:#fff;font:600 15px var(--body);padding:14px 28px;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<style>
+#cover{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;color:#fff;
+background:radial-gradient(circle at 50% 22%,#2d4a7c 0,#17264a 38%,#0c1528 75%);transition:transform .9s cubic-bezier(.7,0,.3,1),visibility 0s .9s}
+#cover.gone{transform:translateY(-100%);visibility:hidden}
+#cover .sun{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#f7e3a6,#c4942b);box-shadow:0 0 60px 14px rgba(236,200,110,.3)}
+#cover h1{font:italic 500 46px/1.2 var(--disp);color:var(--gold-soft)}
+#cover .btn{background:var(--gold-soft);color:var(--ink);padding:15px 52px;margin-top:14px}
+.tag{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:3px 12px;opacity:.75}
+</style>
+<div id="cover">
+  <div class="sun" aria-hidden="true"></div>
+  <p>Хуримын урилга</p>
+  <h1><span data-f="groom">Тэмүүлэн</span><br>&amp;<br><span data-f="bride">Номин</span></h1>
+  <p data-f="dateShort">2027.06.12</p>
+  <button class="btn" id="open" type="button">Нээх</button>
+  <span class="tag">Жишээ загвар, мэдээлэл зохиомол</span>
+</div>
+
+<main>
+
+<style>
+.hero{padding:0 0 40px}
+.hero svg{display:block;width:100%;height:auto}
+.hero h2{font-size:clamp(28px,8.2vw,37px);margin:22px 0 6px;padding:0 20px}
+</style>
+<section class="hero">
+  <div id="scene"></div>
+  <h2><span data-f="groom">Тэмүүлэн</span> &amp; <span data-f="bride">Номин</span></h2>
+  <p class="muted">Хуримын ёслол</p>
+</section>
+
+<style>
+.count{background:var(--ink);color:#fff}
+.count .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.count b{display:block;font:500 34px/1.2 var(--disp);color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.count small{font-size:13px;opacity:.8}
+</style>
+<section class="count">
+  <h2 id="countTitle">Хурим хүртэл</h2>
+  <div class="grid">
+    <div><b id="cd">–</b><small>өдөр</small></div>
+    <div><b id="ch">–</b><small>цаг</small></div>
+    <div><b id="cm">–</b><small>минут</small></div>
+    <div><b id="cs">–</b><small>секунд</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Эрхэм хүндэт зочин танаа</h2>
+  <div class="rule"></div>
+  <p>Хоёр зүрх нэг зам сонгож, шинэ гал голомтоо бадраах баярт өдрөө тантай хамт тэмдэглэхийг хүсэж байна.</p>
+  <p style="margin-top:12px">Манай хуримын ёслолд морилон саатахыг хүндэтгэн урьж байна.</p>
+</section>
+
+<style>
+.cal{background:var(--card)}
+.cal .days{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-variant-numeric:tabular-nums;font-size:15px;margin:16px 0}
+.cal .days span{height:38px;display:flex;align-items:center;justify-content:center}
+.cal .days .head{color:var(--ink-soft);font-size:13px}
+.cal .days .on span,.cal .days span.on{background:var(--coral);color:#fff;border-radius:50%;width:38px;justify-self:center;font-weight:600}
+</style>
+<section class="cal">
+  <h2 id="calTitle">2027 оны 6-р сар</h2>
+  <div class="days" id="days"></div>
+  <p><b data-f="dateLong">6-р сарын 12, Бямба гараг, 12:00 цагт</b></p>
+</section>
+
+<section>
+  <h2>Хаяг</h2>
+  <div class="rule"></div>
+  <p><b data-f="venue">«Наран» хүлээн авалтын танхим</b></p>
+  <p class="muted" data-f="address" style="margin-bottom:20px">Улаанбаатар хот (жишээ хаяг)</p>
+  <a class="btn" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Ulaanbaatar" target="_blank" rel="noopener">Газрын зургаар нээх</a>
+</section>
+
+<style>
+.gal{background:var(--card);padding-left:0;padding-right:0}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 11%;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;aspect-ratio:4/5;border-radius:6px;overflow:hidden;position:relative;background:var(--line)}
+.slide svg,.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(12,21,40,.65);color:#fff;font-size:13px;padding:8px}
+.nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:16px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--ink)}
+#pos{font-variant-numeric:tabular-nums;font-size:14px;min-width:44px}
+</style>
+<section class="gal">
+  <h2>Бидний дурсамж</h2>
+  <div class="track" id="track" tabindex="0" aria-label="Зургийн цомог"></div>
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Өмнөх зураг">‹</button>
+    <span id="pos">1 / 4</span>
+    <button type="button" id="next" aria-label="Дараагийн зураг">›</button>
+  </div>
+</section>
+
+<style>
+form{display:grid;gap:12px;text-align:left}
+label.f{font-weight:500;font-size:14px}
+input[type=text],textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:4px;padding:13px;font:400 16px var(--body);background:var(--card);color:var(--ink)}
+fieldset{border:0;display:grid;gap:8px}
+legend{font-weight:500;font-size:14px;margin-bottom:8px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:13px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt input{accent-color:var(--ink);width:18px;height:18px}
+.status{min-height:22px;font-size:14px;color:var(--coral);text-align:center}
+</style>
+<section>
+  <h2>Ирэх эсэхээ мэдэгдэнэ үү</h2>
+  <div class="rule"></div>
+  <form id="rsvp">
+    <label class="f" for="rname">Таны нэр<input type="text" id="rname" name="name" maxlength="80" required autocomplete="name"></label>
+    <fieldset>
+      <legend>Таны хариу</legend>
+      <label class="opt"><input type="radio" name="answer" value="Очно" required> Очно</label>
+      <label class="opt"><input type="radio" name="answer" value="Ханьтайгаа очно"> Ханьтайгаа очно</label>
+      <label class="opt"><input type="radio" name="answer" value="Очиж чадахгүй"> Очиж чадахгүй</label>
+    </fieldset>
+    <button class="btn" type="submit">Хариу илгээх</button>
+    <p class="status" role="status"></p>
+  </form>
+</section>
+
+<style>
+.wishes{background:var(--card)}
+#list{display:grid;gap:10px;margin-bottom:28px;text-align:left}
+.wish{border-left:3px solid var(--gold);background:var(--paper);padding:12px 14px;overflow-wrap:anywhere}
+.wish b{display:block;font-size:13px;color:var(--ink-soft);margin-top:4px}
+.wish img{max-width:100%;border-radius:4px;margin-top:8px;display:block}
+input[type=file]{display:block;margin-top:6px;font:400 14px var(--body);max-width:100%}
+</style>
+<section class="wishes">
+  <h2>Сэтгэлийн үг</h2>
+  <div class="rule"></div>
+  <div id="list"></div>
+  <form id="wish">
+    <label class="f" for="wname">Таны нэр<input type="text" id="wname" name="name" maxlength="80" required></label>
+    <label class="f" for="wmsg">Ерөөл<textarea id="wmsg" name="message" rows="3" maxlength="500" required></textarea></label>
+    <label class="f" for="wphoto">Зураг хавсаргах (заавал биш)<input type="file" id="wphoto" accept="image/*"></label>
+    <button class="btn" type="submit">Ерөөл үлдээх</button>
+    <p class="status" role="status"></p>
+  </form>
+</section>
+
+<section class="count">
+  <h2>Таныг хүлээж байна</h2>
+  <p><span data-f="groom">Тэмүүлэн</span> &amp; <span data-f="bride">Номин</span></p>
+  <p style="font-size:12px;opacity:.7;margin-top:18px">Жишээ загвар. Нэр, огноо, хаяг зохиомол.</p>
+</section>
+</main>
+
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+#music{position:fixed;z-index:20;right:max(14px,calc(50% - 216px));bottom:18px;width:50px;height:50px;border-radius:50%;border:2px solid var(--gold-soft);background:var(--ink);color:var(--gold-soft);font-size:20px;cursor:pointer}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="music" type="button" aria-label="Дуу тоглуулах" aria-pressed="false">♪</button>
+
+<script>
+/* ===== ЗӨВХӨН ЭНЭ ХЭСГИЙГ ӨӨРЧИЛНӨ ===== */
+const CONFIG = {
+  groom: "Тэмүүлэн",
+  bride: "Номин",
+  date: "2027-06-12",          // жил-сар-өдөр
+  time: "12:00",               // Улаанбаатарын цаг
+  venue: "«Наран» хүлээн авалтын танхим",
+  address: "Улаанбаатар хот (жишээ хаяг)",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Ulaanbaatar",
+  musicUrl: "",                // жишээ: "music.mp3" (хоосон бол энгийн аялгуу тоглоно)
+  photos: [],                  // жишээ: ["1.webp","2.webp","3.webp"]
+  scriptUrl: ""                // Apps Script Web app URL (хоосон бол жишээ горим)
+};
+/* ======================================== */
+
+const $ = id => document.getElementById(id);
+const [Y, M, D] = CONFIG.date.split("-").map(Number);
+const weekday = ["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"][new Date(Date.UTC(Y, M-1, D)).getUTCDay()];
+const target = new Date(`${CONFIG.date}T${CONFIG.time}:00+08:00`).getTime();
+
+const text = { ...CONFIG,
+  dateShort: CONFIG.date.replaceAll("-", "."),
+  dateLong: `${M}-р сарын ${D}, ${weekday} гараг, ${CONFIG.time} цагт` };
+document.querySelectorAll("[data-f]").forEach(el => el.textContent = text[el.dataset.f]);
+$("map").href = CONFIG.mapUrl;
+$("calTitle").textContent = `${Y} оны ${M}-р сар`;
+
+/* Календарь, даваагаас эхэлнэ */
+const first = (new Date(Date.UTC(Y, M-1, 1)).getUTCDay() + 6) % 7;
+const total = new Date(Date.UTC(Y, M, 0)).getUTCDate();
+const cell = (t, c="") => { const s = document.createElement("span"); s.textContent = t; s.className = c; $("days").append(s); };
+["Да","Мя","Лх","Пү","Ба","Бя","Ня"].forEach(d => cell(d, "head"));
+for (let i = 0; i < first; i++) cell("");
+for (let d = 1; d <= total; d++) cell(d, d === D ? "on" : "");
+
+/* Тоолуур */
+function tick(){
+  const left = Math.max(0, target - Date.now()), s = Math.floor(left / 1000);
+  $("cd").textContent = Math.floor(s / 86400);
+  $("ch").textContent = Math.floor(s / 3600) % 24;
+  $("cm").textContent = Math.floor(s / 60) % 60;
+  $("cs").textContent = s % 60;
+  if (!left) $("countTitle").textContent = "Хуримын өдөр ирлээ";
+}
+tick(); setInterval(tick, 1000);
+
+/* Зурсан дүрслэл: бодит зураг ороогүй үед */
+const svg = (vb, body) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${body}</svg>`;
+const stars = n => Array.from({length:n}, (_, i) => `<circle cx="${(i*97)%400}" cy="${(i*53)%210}" r="${1+(i%3)*.5}" fill="#fff" opacity=".7"/>`).join("");
+const hills = y => `<path d="M0 ${y}Q80 ${y-80} 170 ${y-20}T400 ${y-40}V500H0Z" fill="#35507f"/><path d="M0 ${y+50}Q120 ${y-25} 230 ${y+35}T400 ${y+20}V500H0Z" fill="#223a62"/><path d="M0 ${y+110}Q150 ${y+55} 400 ${y+105}V500H0Z" fill="#14213d"/>`;
+const ger = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-48 0Q0-44 48 0Z" fill="#f4f1e8"/><rect x="-48" width="96" height="30" fill="#fff"/><path d="M-48 8H48" stroke="#b98a22" stroke-width="3"/><rect x="-10" y="7" width="20" height="23" fill="#a8462f"/><rect x="-7" y="-30" width="14" height="8" fill="#b98a22"/></g>`;
+$("scene").innerHTML = svg("0 0 400 340", `<rect width="400" height="340" fill="#e9c77b"/><circle cx="200" cy="130" r="70" fill="#fbeec6"/>${hills(210)}${ger(200,282)}`);
+const art = [
+  `<rect width="400" height="500" fill="#e9c77b"/><circle cx="270" cy="150" r="62" fill="#fbeec6"/>${hills(300)}`,
+  `<rect width="400" height="500" fill="#101c36"/>${stars(60)}${hills(330)}${ger(200,420)}`,
+  `<rect width="400" height="500" fill="#a8462f"/><g fill="none" stroke="#eedcae" stroke-width="14"><circle cx="160" cy="240" r="85"/><circle cx="245" cy="240" r="85"/></g>`,
+  `<rect width="400" height="500" fill="#cfe0ee"/>${hills(340)}` + Array.from({length:26}, (_, i) => `<circle cx="${(i*83)%390+5}" cy="${400+(i*37)%90}" r="${5+i%4}" fill="${i%2?"#eedcae":"#fff"}"/>`).join("")
+];
+const slides = CONFIG.photos.length ? CONFIG.photos : art;
+slides.forEach((item, i) => {
+  const f = document.createElement("figure"); f.className = "slide";
+  if (CONFIG.photos.length) { const img = new Image(); img.src = item; img.alt = `Зураг ${i+1}`; img.loading = "lazy"; f.append(img); }
+  else f.innerHTML = svg("0 0 400 500", item) + `<figcaption>Энд таны ${i+1}-р зураг орно</figcaption>`;
+  $("track").append(f);
+});
+
+/* Цомог */
+const track = $("track");
+const current = () => { const mid = track.scrollLeft + track.clientWidth/2; let best = 0, gap = Infinity;
+  [...track.children].forEach((c, i) => { const g = Math.abs(c.offsetLeft - track.offsetLeft + c.offsetWidth/2 - mid); if (g < gap) { gap = g; best = i; } }); return best; };
+function go(i){
+  const n = track.children.length, c = track.children[(i + n) % n];
+  track.scrollTo({ left: c.offsetLeft - track.offsetLeft - (track.clientWidth - c.offsetWidth)/2, behavior: "smooth" });
+}
+const showPos = () => $("pos").textContent = `${current()+1} / ${track.children.length}`;
+track.addEventListener("scroll", showPos, { passive: true }); showPos();
+$("prev").onclick = () => go(current() - 1);
+$("next").onclick = () => go(current() + 1);
+track.onkeydown = e => { if (e.key === "ArrowRight") { e.preventDefault(); go(current()+1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(current()-1); } };
+
+/* Дуу: musicUrl байвал файл, үгүй бол Web Audio аялгуу */
+let audio, ctx, timer, step = 0, playing = false;
+const notes = [392,440,523.25,587.33,523.25,440,392,329.63,293.66,329.63,392,440,392,329.63,293.66,261.63];
+function pluck(){
+  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+  o.type = "triangle"; o.frequency.value = notes[step++ % notes.length];
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.09, t+.03); g.gain.exponentialRampToValueAtTime(.0001, t+1.4);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+1.5);
+}
+function setUI(on){ playing = on; $("music").textContent = on ? "❚❚" : "♪"; $("music").setAttribute("aria-pressed", on); $("music").setAttribute("aria-label", on ? "Дуу зогсоох" : "Дуу тоглуулах"); }
+async function play(){
+  try {
+    if (CONFIG.musicUrl) { audio ||= Object.assign(new Audio(CONFIG.musicUrl), { loop: true }); await audio.play(); }
+    else { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume(); clearInterval(timer); pluck(); timer = setInterval(pluck, 620); }
+    setUI(true);
+  } catch { setUI(false); }
+}
+function pause(){ audio?.pause(); clearInterval(timer); setUI(false); }
+$("music").onclick = () => playing ? pause() : play();
+document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pause(); });
+
+$("open").onclick = () => { $("cover").classList.add("gone"); document.body.classList.remove("locked"); play(); };
+
+/* Унаж буй алтан дэлбээ */
+const cv = $("fx"), c2 = cv.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+size(); addEventListener("resize", size);
+const bits = Array.from({length:16}, () => ({ x:Math.random(), y:Math.random(), r:3+Math.random()*4, v:.0004+Math.random()*.0008, p:Math.random()*6 }));
+function fall(){
+  c2.clearRect(0, 0, cv.width, cv.height); c2.fillStyle = "rgba(214,170,74,.65)";
+  for (const b of bits) { b.y = (b.y + b.v) % 1.05; b.p += .018;
+    c2.beginPath(); c2.ellipse(b.x*cv.width + Math.sin(b.p)*22, b.y*cv.height, b.r, b.r*.45, b.p, 0, 7); c2.fill(); }
+  requestAnimationFrame(fall);
+}
+if (!still) fall();
+
+/* Илгээх */
+async function send(data){
+  if (!CONFIG.scriptUrl) return { demo: true };
+  const res = await fetch(CONFIG.scriptUrl, { method: "POST", body: new URLSearchParams(data) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error);
+  return out;
+}
+async function submit(form, work){
+  const btn = form.querySelector("[type=submit]"), st = form.querySelector(".status");
+  btn.disabled = true; st.textContent = "Илгээж байна…";
+  try { st.textContent = await work(); form.reset(); }
+  catch { st.textContent = "Илгээж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу."; }
+  btn.disabled = false;
+}
+$("rsvp").onsubmit = e => { e.preventDefault(); const f = e.target;
+  submit(f, async () => {
+    const out = await send({ type:"rsvp", name:f.elements.name.value, answer:f.elements.answer.value });
+    return out.demo ? "Жишээ горим: хариу хадгалагдаагүй." : "Баярлалаа, хариуг хүлээн авлаа.";
+  });
+};
+
+function addWish(w){
+  const d = document.createElement("div"); d.className = "wish";
+  const p = document.createElement("p"); p.textContent = w.message;
+  const b = document.createElement("b"); b.textContent = w.name; d.append(p, b);
+  if (w.photo) { const i = new Image(); i.src = w.photo; i.alt = "Хавсаргасан зураг"; d.append(i); }
+  $("list").prepend(d);
+}
+function shrink(file){
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .8)); };
+    img.onerror = no; img.src = url;
+  });
+}
+$("wish").onsubmit = e => { e.preventDefault(); const f = e.target;
+  submit(f, async () => {
+    const data = { type:"wish", name:f.elements.name.value.trim(), message:f.elements.message.value.trim() };
+    const file = $("wphoto").files[0];
+    if (file) data.photo = await shrink(file);
+    const out = await send(data);
+    if (out.demo) { addWish(data); return "Жишээ горим: зөвхөн таны дэлгэц дээр нэмэгдлээ."; }
+    return "Баярлалаа. Хосууд шалгасны дараа харагдана.";
+  });
+};
+if (CONFIG.scriptUrl) fetch(CONFIG.scriptUrl).then(r => r.json()).then(o => o.wishes.forEach(addWish)).catch(() => {});
+else [{ name:"Жишээ зочин", message:"Өнө удаан жаргаарай!" }, { name:"Жишээ найз", message:"Гал голомт тань үргэлж дүрэлзэж байг." }].forEach(addWish);
+</script>
+</body>
+</html>
